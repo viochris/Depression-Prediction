@@ -12,7 +12,6 @@ import streamlit as st
 # ==============================================================================
 # 1. GLOBAL CONSTANTS & CONFIGURATIONS
 # ==============================================================================
-RANDOM_SEED = 42
 TARGET_LABELS = ["Not Depressed (0)", "Depressed (1)"]
 
 
