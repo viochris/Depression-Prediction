@@ -1,24 +1,26 @@
 # ==============================================================================
-# IMPORT NECESSARY LIBRARIES
+# 0. REQUIRED LIBRARIES & DEPENDENCIES
 # ==============================================================================
+# --- Web Dashboard Framework ---
 import streamlit as st
-import streamlit.components.v1 as components
 
-# Import custom helper functions from the local 'function.py' module
+# --- Local Module Imports ---
 from function import change_data_to_df, predict_status
 
+
 # ==============================================================================
-# STREAMLIT PAGE CONFIGURATION
+# 1. STREAMLIT PAGE CONFIGURATION
 # ==============================================================================
 # Configures the browser tab title, favicon, and sets the layout width
 st.set_page_config(
-    page_title="Student Depression Predictor", 
-    page_icon="🧠", 
-    layout="centered"
+    page_title="Student Depression Predictor",
+    page_icon="🧠",
+    layout="centered",
 )
 
+
 # ==============================================================================
-# HERO SECTION & CUSTOM CSS STYLING
+# 2. HERO SECTION & CUSTOM CSS STYLING
 # ==============================================================================
 # Injects custom HTML and CSS to create a modern, dark-themed dashboard header.
 # The styling includes a gradient title and a highlighted description box.
@@ -26,40 +28,40 @@ st.markdown(
     """
     <style>
     /* Main Hero Container */
-    .hero-container { 
-        text-align: center; 
-        padding-bottom: 2rem; 
+    .hero-container {
+        text-align: center;
+        padding-bottom: 2rem;
     }
 
     /* Gradient Title - Health & Tech Theme */
-    .gradient-text { 
-        font-size: 2.8rem; 
-        font-weight: 800; 
-        background: -webkit-linear-gradient(45deg, #11998e, #38ef7d); 
-        -webkit-background-clip: text; 
-        -webkit-text-fill-color: transparent; 
-        margin-bottom: 0.5rem; 
+    .gradient-text {
+        font-size: 2.8rem;
+        font-weight: 800;
+        background: -webkit-linear-gradient(45deg, #11998e, #38ef7d);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0.5rem;
     }
 
     /* Sub-hook styling for secondary emphasis */
-    .sub-hook { 
-        font-size: 1.2rem; 
-        font-weight: 500; 
-        color: #A0AEC0; 
-        margin-bottom: 2rem; 
+    .sub-hook {
+        font-size: 1.2rem;
+        font-weight: 500;
+        color: #A0AEC0;
+        margin-bottom: 2rem;
     }
 
     /* Description Box with Accent Border */
-    .description-box { 
-        background-color: #1E1E2E; 
-        padding: 1.5rem 2rem; 
-        border-radius: 8px; 
-        border-left: 4px solid #38ef7d; 
-        text-align: left; 
-        font-size: 1rem; 
-        line-height: 1.6; 
-        color: #E2E8F0; 
-        margin-top: 1.5rem; 
+    .description-box {
+        background-color: #1E1E2E;
+        padding: 1.5rem 2rem;
+        border-radius: 8px;
+        border-left: 4px solid #38ef7d;
+        text-align: left;
+        font-size: 1rem;
+        line-height: 1.6;
+        color: #E2E8F0;
+        margin-top: 1.5rem;
     }
     </style>
 
@@ -73,14 +75,14 @@ st.markdown(
         </div>
     </div>
     """,
-    unsafe_allow_html=True
+    unsafe_allow_html=True,
 )
 
+
 # ==============================================================================
-# DATA INPUT FORM - COLUMN 1 (Demographics & Academic Profile)
+# 3. DATA INPUT FORM (STUDENT PROFILE)
 # ==============================================================================
 with st.form("depression_prediction_form"):
-    
     # Form Header and Description
     st.markdown("### 📋 Student Profile Entry")
     st.markdown("Please fill out the details below. All fields are required for an accurate prediction.")
@@ -88,13 +90,14 @@ with st.form("depression_prediction_form"):
     # Initialize a 2-column layout to organize inputs cleanly
     column_1, column_2 = st.columns(2)
 
+    # --- Column 1: Demographics, Academic & Pressure Metrics ---
     with column_1:
         # Demographic Input: Gender
         gender = st.selectbox(
             label="Gender",
             options=["Male", "Female"],
             index=0,
-            help="Select the biological gender. This feature is collected but excluded from final calculations to prevent model bias."
+            help="Select the biological gender. This feature is collected but excluded from final calculations to prevent model bias.",
         )
 
         # Demographic Input: Age
@@ -103,7 +106,7 @@ with st.form("depression_prediction_form"):
             value=20,
             min_value=18,
             max_value=59,
-            help="Enter the current age of the student. Valid range is 18 to 59 years."
+            help="Enter the current age of the student. Valid range is 18 to 59 years.",
         )
 
         # Demographic Input: Living Environment
@@ -111,7 +114,7 @@ with st.form("depression_prediction_form"):
             label="Residential City Tier",
             options=["Tier 1", "Tier 2", "Tier 3"],
             index=0,
-            help="Select the living environment. Tier 1 = Major metropolitan city; Tier 2 = Mid-sized developing city; Tier 3 = Smaller towns or rural areas."
+            help="Select the living environment. Tier 1 = Major metropolitan city; Tier 2 = Mid-sized developing city; Tier 3 = Smaller towns or rural areas.",
         )
 
         # Academic Input: Performance Metric
@@ -121,25 +124,23 @@ with st.form("depression_prediction_form"):
             min_value=0.1,
             max_value=10.0,
             step=0.1,
-            help="Enter the cumulative grade point average. Use decimals if necessary."
+            help="Enter the cumulative grade point average. Use decimals if necessary.",
         )
 
         # Lifestyle Input: Sleep Habits
         sleep_duration = st.selectbox(
             label="Daily Sleep Duration",
-            options=['Less than 5 hours', '5-6 hours', '7-8 hours', 'More than 8 hours'],
+            options=["Less than 5 hours", "5-6 hours", "7-8 hours", "More than 8 hours"],
             index=2,
-            help="Select the average number of hours the student sleeps per night."
+            help="Select the average number of hours the student sleeps per night.",
         )
 
         # Professional Input: Primary Role
         profession = st.selectbox(
             label="Primary Occupation",
-            options=[
-                'Student', 'Working'
-            ],
+            options=["Student", "Working"],
             index=0,
-            help="Select the student's primary job or role. If not working, select 'Student'."
+            help="Select the student's primary job or role. If not working, select 'Student'.",
         )
 
         # Psychological Input: Work Stress
@@ -148,7 +149,7 @@ with st.form("depression_prediction_form"):
             min_value=0,
             max_value=5,
             value=2,
-            help="Rate the stress level originating from work. 0 = No pressure, 5 = Extreme pressure."
+            help="Rate the stress level originating from work. 0 = No pressure, 5 = Extreme pressure.",
         )
 
         # Psychological Input: Academic Stress
@@ -157,9 +158,10 @@ with st.form("depression_prediction_form"):
             min_value=0,
             max_value=5,
             value=2,
-            help="Rate the stress level originating from studies. 0 = No pressure, 5 = Extreme pressure."
+            help="Rate the stress level originating from studies. 0 = No pressure, 5 = Extreme pressure.",
         )
 
+    # --- Column 2: Satisfaction, Lifestyle & Mental Health Factors ---
     with column_2:
         # Academic Input: Satisfaction Metric
         study_satisfaction = st.number_input(
@@ -167,7 +169,7 @@ with st.form("depression_prediction_form"):
             min_value=0,
             max_value=5,
             value=2,
-            help="Rate the student's satisfaction with their academic life. 0 = Highly Dissatisfied, 5 = Highly Satisfied."
+            help="Rate the student's satisfaction with their academic life. 0 = Highly Dissatisfied, 5 = Highly Satisfied.",
         )
 
         # Professional Input: Satisfaction Metric
@@ -177,31 +179,31 @@ with st.form("depression_prediction_form"):
             max_value=4,
             value=1,
             step=1,
-            help="Rate the satisfaction with current employment. Note: This feature is collected but excluded during the final model prediction."
+            help="Rate the satisfaction with current employment. Note: This feature is collected but excluded during the final model prediction.",
         )
 
         # Lifestyle Input: Diet Quality
         dietary_habits = st.selectbox(
             label="Dietary Habits",
-            options=['Healthy', 'Moderate', 'Unhealthy'],
+            options=["Healthy", "Moderate", "Unhealthy"],
             index=1,
-            help="Select the category that best describes the student's daily nutritional intake and eating habits."
+            help="Select the category that best describes the student's daily nutritional intake and eating habits.",
         )
 
         # Academic Input: Current Education Level
         degree = st.selectbox(
             label="Current Degree Program",
-            options=['Bachelors', 'Masters', 'Doctorate', 'High School'],
+            options=["Bachelors", "Masters", "Doctorate", "High School"],
             index=1,
-            help="Select the academic degree or certification the student is currently pursuing."
+            help="Select the academic degree or certification the student is currently pursuing.",
         )
 
         # Psychological Input: Critical Mental Health Indicator
         suicidal_thoughts = st.selectbox(
             label="History of Suicidal Thoughts",
             options=["No", "Yes"],
-            index=0, 
-            help="Indicate whether the student has ever experienced suicidal ideation or thoughts of self-harm."
+            index=0,
+            help="Indicate whether the student has ever experienced suicidal ideation or thoughts of self-harm.",
         )
 
         # Lifestyle Input: Daily Workload
@@ -210,7 +212,7 @@ with st.form("depression_prediction_form"):
             min_value=0,
             max_value=12,
             value=3,
-            help="Enter the average number of hours spent actively working or studying per day."
+            help="Enter the average number of hours spent actively working or studying per day.",
         )
 
         # Psychological Input: Financial Burden
@@ -219,7 +221,7 @@ with st.form("depression_prediction_form"):
             min_value=1,
             max_value=5,
             value=3,
-            help="Rate the level of stress caused by financial constraints or obligations. 1 = Minimal Stress, 5 = Severe Stress."
+            help="Rate the level of stress caused by financial constraints or obligations. 1 = Minimal Stress, 5 = Severe Stress.",
         )
 
         # Psychological Input: Genetic/Family Factor
@@ -227,18 +229,17 @@ with st.form("depression_prediction_form"):
             label="Family History of Mental Illness",
             options=["No", "Yes"],
             index=0,
-            help="Indicate if there is any known history of mental health disorders in the student's immediate family."
+            help="Indicate if there is any known history of mental health disorders in the student's immediate family.",
         )
 
-    # ==============================================================================
-    # FORM SUBMISSION TRIGGER
-    # ==============================================================================
-    # This button binds all the inputs within the form. When clicked, it sets 
+    # --- Form Submission Trigger ---
+    # This button binds all the inputs within the form. When clicked, it sets
     # 'submitted' to True, which subsequently triggers the ML inference pipeline.
     submitted = st.form_submit_button("Predict Depression Status 🚀", use_container_width=True)
 
+
 # ==============================================================================
-# PREDICTION EXECUTION & UI OUTPUT
+# 4. PREDICTION EXECUTION & UI OUTPUT
 # ==============================================================================
 # This block executes only when the user clicks the submit button
 if submitted:
@@ -259,11 +260,11 @@ if submitted:
             dietary_habits,
             degree,
             suicidal_thoughts,
-            work_or_study_hours, 
+            work_or_study_hours,
             financial_stress,
-            mental_illness_history
+            mental_illness_history,
         )
-                
+
         # Step 2: Run the Logistic Regression model to get prediction and confidence metrics
         prediction, depressed_proba, conf = predict_status(df_testing)
 
@@ -299,7 +300,7 @@ if submitted:
                 </p>
             </div>
             """,
-            unsafe_allow_html=True
+            unsafe_allow_html=True,
         )
 
         # Step 5: Show help contacts when suicidal thoughts are reported
