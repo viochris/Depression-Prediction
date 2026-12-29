@@ -149,7 +149,7 @@ with st.form("depression_prediction_form"):
             min_value=0,
             max_value=5,
             value=2,
-            help="Rate the stress level originating from work. 0 = No pressure, 5 = Extreme pressure.",
+            help="Rate the stress level originating from work. 0 = No pressure, 5 = Extreme pressure. Note: This feature is collected but excluded during the final model prediction.",
         )
 
         # Psychological Input: Academic Stress
