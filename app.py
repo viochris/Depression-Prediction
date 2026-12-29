@@ -117,7 +117,7 @@ with st.form("depression_prediction_form"):
         # Academic Input: Performance Metric
         cgpa = st.number_input(
             label="Current CGPA (Scale 0.1 - 10.0)",
-            value=3.0,
+            value=7.5,
             min_value=0.1,
             max_value=10.0,
             step=0.1,
@@ -200,7 +200,7 @@ with st.form("depression_prediction_form"):
         suicidal_thoughts = st.selectbox(
             label="History of Suicidal Thoughts",
             options=["No", "Yes"],
-            index=1, 
+            index=0, 
             help="Indicate whether the student has ever experienced suicidal ideation or thoughts of self-harm."
         )
 
@@ -226,7 +226,7 @@ with st.form("depression_prediction_form"):
         mental_illness_history = st.selectbox(
             label="Family History of Mental Illness",
             options=["No", "Yes"],
-            index=1,
+            index=0,
             help="Indicate if there is any known history of mental health disorders in the student's immediate family."
         )
 
