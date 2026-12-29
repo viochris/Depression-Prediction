@@ -301,3 +301,12 @@ if submitted:
             """,
             unsafe_allow_html=True
         )
+
+        # Step 5: Show help contacts when suicidal thoughts are reported
+        if suicidal_thoughts == "Yes":
+            st.warning(
+                "💚 **You are not alone.** This result is not a diagnosis. Please talk to a counselor, "
+                "a psychologist, or someone you trust. In Indonesia, call **119** extension **8** or visit "
+                "[healing119.id](https://healing119.id) for free support. If you are in immediate danger, "
+                "contact local emergency services now."
+            )
