@@ -141,19 +141,19 @@ The last row is the most important one to understand. A single answer moves the 
 ## 📷 Screenshots
 
 ### 🏠 Landing Page
-![Home UI](assets/home_ui.png)
+![Home UI](assets/home_ui.png)  
 *The page opens with a title, a short line about early detection of mental health risks, and a box that explains what the model does. It states that a Logistic Regression model estimates the probability of depression from the student's profile. The input form sits directly below this header on the same page, so there is no menu to learn and no account to create before trying a prediction. A reader therefore understands the purpose and the kind of model being used before entering any information.*
 
 ### 📝 Student Profile Form
-![Input Form](assets/input_form.png)
+![Input Form](assets/input_form.png)  
 *The form is arranged in two columns and starts with example values, which should be replaced with the real answers. Each field has a small help icon that explains the scale, and nothing is calculated until the button at the bottom is pressed. The left column mostly covers demographics, grades, sleep, and pressure, while the right column covers satisfaction, diet, degree, mental health history, working hours, and financial stress. The example values are only placeholders for a quick demonstration. Mental health history questions are set to No until the person chooses otherwise, so that no sensitive answer is assumed on their behalf.*
 
 ### ✅ Prediction Result
-![Prediction Result](assets/prediction_output.png)
+![Prediction Result](assets/prediction_output.png)  
 *With the default example values, the model predicts Not Depressed with a depression probability of 14.24%. The card also shows the confidence score, which is the probability of whichever class was predicted. This screen shows the outcome of the untouched example profile. It is an illustration of the layout and says nothing about any real student. The green colour and the status appear together with both percentages, so a reader can see not only which class was chosen but also how far the case is from the point where the label would change.*
 
 ### 📊 Feature Importance
-![Feature Importance](assets/feature_importances.png)
+![Feature Importance](assets/feature_importances.png)  
 *This chart comes from the notebook and shows the absolute Logistic Regression coefficients before feature selection. It is not displayed inside the web app. A longer bar means a larger weight in the model, not that the factor causes depression. Suicidal thoughts stand far above the other inputs, followed by occupation and academic pressure, while gender and work pressure sit at zero. It helps to explain why some fields were removed, since gender and work pressure show no weight at all, while the answer about suicidal thoughts clearly stands apart from every other input in the list.*
 
 ---
